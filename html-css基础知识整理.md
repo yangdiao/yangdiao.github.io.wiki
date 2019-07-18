@@ -1,4 +1,17 @@
-
+### 目录
+- html语义化标签
+- html元信息类标签
+- html链接类标签
+- css语法
+   - css@规则说明
+   - css普通规则
+- css选择器
+   - 选择器的分类
+   - 选择器的优先级
+   - css简单选择器 伪元素
+- css排版 关于正常流
+   - 正常流的行为
+   - 正常流的原理
 ## html语义化标签
 - em表示重音标签它与strong,b,i标签的区别是
    1. b、i属于修饰类标签；strong、em属于内容类标签（strong和em是逻辑标签，b和i是物理标签）
@@ -11,20 +24,23 @@
 - aside 表示跟文章主体不那么相关的部分，它可能包含导航、广告等工具性质的内容
 - address 不表示给机器阅读的地址，而是表示“文章（作者）的联系方式”，address明确的只关联到article和body
 - hgroup 标签用于对网页或区段（section）的标题进行组合。
-- abbr 表示缩写 `<abbr title="World Wide Web">WWW</abbr>`
+- abbr 表示缩写 
+  ```html
+  <abbr title="World Wide Web">WWW</abbr>
+  ```
 - hr 表示故事走向的转变或者话题的转变，纯视觉效果不用hr标签实现，采用css的border实现
 - blockquote,q,cite blockquote表示段落引述内容，q表示行内的引述内容。cite表示引述的作品名
 - time 表示日期
 - figure,figcaption 表示与主文章相关的图像，照片等流内容，这种插入文章中的内容，不仅限图片，代码、表格等，只要是具有一定自包含性的内容，都可以用figure,在里面用figcaption表示内容的标题。
-```
-<figure>
- <img src="https://.....440px-NeXTcube_first_webserver.JPG"/>
- <figcaption>The NeXT Computer used by Tim Berners-Lee at CERN.</figcaption>
-</figure>
+```html
+  <figure>
+ <img src="/>
+  <figcaption>The NeXT Computer used by Tim      Berners-Lee at CERN.</figcaption>
+  </figure>
 ```
 - dfn 需要在要定义的词前后放上dfn标签，用来包裹被定义的名词。
 - pre,samp,code http协议的内容描述换行是非常严格的，不需要浏览器做自动换行，使用pre标签，表示这部分内容是预先排版过的，不需要浏览器进行排版，并且如果计算机程序的实例输出可以用samp标签，如果是程序代码使用code标签
-```
+```html
 <pre><samp>
 GET /home.html HTTP/1.1
 Host: www.example.org
@@ -56,9 +72,13 @@ Host: www.example.org
 - base标签 base 标签实际上是个历史遗留标签。它的作用是给页面上所有的url相对地址提供一个基础，最多只有一个，它容易造成跟js的配合问题，所以建议使用js来代替base标签
 - meta标签 是一组键值对，它是一种通用的元信息表示标签。head中可以出现任意多个meta标签。一般meta标签由name和content两个属性来定义。name表示元信息的名 ，content用来表示元信息的值。
    - 添加了 charset 属性的 meta 标签无需再有name和content
-`  <meta charset="UTF-8" >`
+    ```html  
+    <meta charset="UTF-8" >
+    ```
    - 具有 http-equiv 属性的 meta 标签，表示执行一个命令，下面一段代码，相当于添加了content-type这个http头，并且指定了http编码方式
-  `<meta http-equiv="content-type" content="text/html; charset=UTF-8">`
+    ```html
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    ```
      - content-language 指定内容的语言；
      - default-style 指定默认样式表
      - refresh刷新
@@ -66,14 +86,19 @@ Host: www.example.org
      - x-ua-compatible 模拟http头x-ua-compatible.声明ua兼容性
      - content-security-policy 声明内容安全策略
    - name为viewport的meta meta的name属性为viewport，它的content是一个复杂结构，是用逗号分隔的键值对。
-   `<meta name="viewport" content="width=500, initial-scale=1">`
+      ```html
+      <meta name="viewport" content="width=500, initial-scale=1">
+      ```
       - width 页面宽度可以取具体的数字，也可以是device-width，表示跟页面宽度相等
       - height 同上
       - initial-scale 初始缩放比例
       - minimum-scale 最小缩放比例
       - maximum-scale 最大缩放比例
       - user-scalable 是否允许用户缩放
-      - 移动端标准meta `<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">`
+      - 移动端标准meta 
+          ```html
+            <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no">
+          ```
     - 其他预定义meta
       - author 页面作者
       - description 页面描述
@@ -89,10 +114,9 @@ Host: www.example.org
    - 超链接类link标签 被动型链接，不会被主动下载，link的ref属性可产生超链接，如ref="canonical" ref="alternate" ref="prev"
    ref="next"
       - canonical型link
-      ```
-      <link rel="canonical" href="...">
-
-      ```
+          ```html
+          <link rel="canonical" href="...">
+          ```
       提示页面它的主URL,在网站中常常有多个url指向同一页面的情况，搜索引擎访问这类页面时会去掉重复的页面，这个link提示搜索引擎保留哪一个url
       - alternate型link
       提示页面它的变形形式，这个所谓的变形可能是当前页面内容的不同格式，不同语言或者为不同的设备设计的版本，这种link通常也是提供给搜索引擎来使用的
@@ -116,9 +140,9 @@ Host: www.example.org
   - modulepreload型的link
   预先加载一个javaScript的模块，这可以保证js模块不必等到执行时才加载，需要注意是加载，但并不会执行。
   - stylesheet型link
-  ```
-  <link rel="stylesheet" href="xxx.css" type="text/css">
-  ```
+    ```html
+    <link rel="stylesheet" href="xxx.css" type="text/css">
+    ```
   从一个css文件创建一个样式表，这里type属性可以没有，如果有必须是“text/css”才会生效
   - pingback型link 表示网页被引用时，应该使用的pingback地址，这个机制是一份独立的标准，遵守pingback协议的网站在引用本页面时，会向这个pingback uel发送一个消息。
 - a标签
@@ -133,7 +157,7 @@ noopener 此链接打开的网页无法使用opener来获得当前页面的窗�
 noreferrer 打开的网页无法使用referrer来获得当前页面的url
 - area标签
 与a标签不同的是它不是文本型的链接，而是区域型的链接，它是整个html规则中唯一支持非矩形热区的标签，他的shape属性支持三种类型 圆形：circle circ， 矩形:react或者reactangle， 多边形：poly或者polygon，area必须跟img和map标签配合使用
-```
+```html
 <p>
  Please select a shape:
  <img src="shapes.png" usemap="#shapes"
@@ -158,8 +182,8 @@ noreferrer 打开的网页无法使用referrer来获得当前页面的url
 - @import用于引入一个css文件，除了@charset规则不会被引入，@import可以引入另一个文件的全部内容。import支持supports和media query形式。
 - @media media query使用规则，能够对设备的类型进行一些判断，在media的区块内，是普通规则列表。
 - @page 用于分页媒体访问时的表现设置，页面是一种特殊的盒模型结构，除了页面本身，还可以设置它周围的盒。
-```
-@page {
+  ```css
+  @page {
   size: 8.5in 11in;
   margin: 10%;
 
@@ -169,34 +193,34 @@ noreferrer 打开的网页无法使用referrer来获得当前页面的url
   @top-right {
     content: "Page " counter(page);
   }
-}
+  }
 
-```
+  ```
 - @ counter-style 产生一种数据，用于定义列表项的表现
-```
-@counter-style triangle {
+  ```css
+  @counter-style triangle {
   system: cyclic;
   symbols: ‣;
   suffix: " ";
-}
+  }
 
-```
+  ```
 - @ key-frames 产生一种数据，用于定义动画关键帧
-```
-@keyframes diagonal-slide {
+  ```css
+  @keyframes diagonal-slide {
 
-  from {
-    left: 0;
-    top: 0;
+    from {
+      left: 0;
+      top: 0;
+    }
+
+    to {
+      left: 100px;
+      top: 100px;
+    }
+
   }
-
-  to {
-    left: 100px;
-    top: 100px;
-  }
-
-}
-```
+  ```
 - @ fontface 用于定义一种字体，iconfont技术就是利用这个特性来实现的
 - @ support 检查环境的特性
 - @ namespace 用于跟 XML 命名空间配合的一个规则，表示内部的 CSS 选择器全都带上特点命名空间
@@ -205,16 +229,18 @@ noreferrer 打开的网页无法使用referrer来获得当前页面的url
 css选择器 ：见技术总结对css选择器的总结
 - css计算型函数
    - calc() 基本的表达式运算，支持加减乘除四则运算。在针对维度进行计算时，calc()函数允许不同单位混合运算。
-```
-   section {
-  float: left;
-  margin: 1em; border: solid 1px;
-  width: calc(100%/3 - 2*1em - 2*1px);
-}
- ```
+    ```css
+    section {
+    float: left;
+    margin: 1em; border: solid 1px;
+    width: calc(100%/3 - 2*1em - 2*1px);
+    }
+    ```
 - max(),min(),clamp() 比较大小的函数，max()取两数中较大。min()取较小，clamp()则是给一个值限定一个范围，超出范围外则使用范围的最大或者最小值。
 - toggle() 在规则选中多于一个元素时生效，它会在几个值之间来回切换。
-`ul { list-style-type: toggle(circle, square); }`
+  ```css
+  ul { list-style-type: toggle(circle, square); }
+  ```
 - attr()函数允许css接收属性值的控制。
 
 ## css选择器
@@ -224,7 +250,7 @@ css选择器 ：见技术总结对css选择器的总结
 - 简单选择器：针对某一特征判断是否选中元素
    - 类型选择器 根据一个元素的标签名来选中元素
    看上去简单，但必须考虑html和xml元素的命名空间问题。比如svg元素。svg和html中都有a元素，我们要区分svg和html中的a元素，就必须用带命名空间的类选择器
-   ```
+    ```html
    <!DOCTYPE html>
     <html>
     <head>
@@ -253,7 +279,7 @@ css选择器 ：见技术总结对css选择器的总结
     html|a {
       font-size:40px
     }
-   ```
+     ```
    - 全体选择器 可以选中任意元素，用法跟类型选择器是完全一致的
    - id选择器 针对特定属性的选择器，“#”号后面跟随id名
    - class选择器 针对属性的选择器，“."后面跟随class名
@@ -286,7 +312,7 @@ css选择器 ：见技术总结对css选择器的总结
 - ::first-line和::first-letter是比较类似的伪元素，一个表示元素的第一行，一个表示元素的第一个字母，他们表示排版后的第一行，第一个字母，与在html中的换行无关。css标准规定了first-line必须出现在最内层的块级元素之内。
 - ::before ::after 他们不是跟上面一样把已有的内容套上一个元素，而是真正的无中生有，造出一个元素。
 ::before表示在元素内容之前插入一个虚拟的元素，::after则表示在元素内容之后插入，这两个伪元素所在的css规则必须指定content属性才会生效
-    ```
+    ```html
     <p class="special">I'm real element</p>
     p.special::before {
     display: block;
