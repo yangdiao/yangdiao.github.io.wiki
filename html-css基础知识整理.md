@@ -2,6 +2,10 @@
 - html语义化标签
 - html元信息类标签
 - html链接类标签
+- html替换型元素
+- html链接型类标签
+- html DTD
+- html ARIA
 - css语法
    - css@规则说明
    - css普通规则
@@ -12,6 +16,12 @@
 - css排版 关于正常流
    - 正常流的行为
    - 正常流的原理
+- css flex排版
+  - flex的设计
+  - flex的应用
+- css动画与交互
+- css渲染
+  - 颜色的原理
 ## html语义化标签
 - em表示重音标签它与strong,b,i标签的区别是
    1. b、i属于修饰类标签；strong、em属于内容类标签（strong和em是逻辑标签，b和i是物理标签）
@@ -172,8 +182,133 @@ noreferrer 打开的网页无法使用referrer来获得当前页面的url
  </map>
 </p>
 ```
+## html替换型元素
+替换型元素是把文件的内容引入，替换掉自身位置的一类标签。凡是替换型元素都是使用src属性来引用文件的，链接型元素是使用herf标签的。注意style标签并非替换型元素，不能使用src属性。
+- script
+   既可以作为替换型标签，又可以不作为替换型的标签，可以直接把脚本代码写在script标签之间，也可以用src属性引入。
+- img
+  必须有src属性才有意义，如果不想要引入独立文件，可以使用data uri
+  ```html
+   <img src='data:image/svg+xml;charset=utf8,<svg version="1.1" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="100" style="fill:rgb(0,0,255);stroke-width:1;stroke:rgb(0,0,0)"/></svg>'/>
+  ```
+  img标签可以使用width和height指定宽度和高度，指定后图片就会等比例缩放，这样适用于那种我们既要限制图片尺寸又要保持图片比例的场景。
+  img标签还有一组重要的属性，那就是srcset和sizes,这两个属性的作用是在不同的屏幕大小和特性下使用不同的图片源。
+  ```html
+  <img srcset="elva-fairy-320w.jpg 320w,
+             elva-fairy-480w.jpg 480w,
+             elva-fairy-800w.jpg 800w"
+     sizes="(max-width: 320px) 280px,
+            (max-width: 480px) 440px,
+            800px"
+     src="elva-fairy-800w.jpg" alt="Elva dressed as a fairy">
+  ```
+  srcset提供了根据屏幕条件选取图片的能力，但是其实更好的做法是使用picture元素。
+- picture
+  picture元素可以根据屏幕的条件为其中的img元素提供不同的源。基本用法如下：
+  ```
+  <picture>
+  <source srcset="image-wide.png" media="(min-width: 600px)">
+  <img src="image-narrow.png">
+  </picture>
+  ```
+  使用source元素来指定图片源，并且支持多个。
+- video
+  以前使用src，现在video使用source标签来指定接入多个视频源。
+  ```
+  <video controls="controls" >
+  <source src="movie.webm" type="video/webm" >
+  <source src="movie.ogg" type="video/ogg" >
+  <source src="movie.mp4" type="video/mp4">
+  You browser does not support video.
+  </video>
+  ```
+  video中还支持一种标签： track
+  track是一种播放时序相关的标签，它最常见的用途就是字幕。track标签中，必须使用srclang来指定语言，此外track具有Kind属性，共有五种
+    - subtitles: 就是字幕了，不一定是翻译，也可能是补充性说明。
+    - captions: 报幕内容，可能包含演职员表等元信息，适合听障人士或者没有打开声音的人了解音频内容。
+    - descriptions: 视频描述信息，适合视障人士或者没有视频播放功能的终端打开视频时了解视频内容。
+    - chapters: 用于浏览视频内容
+    - metadata； 给代码提供的元信息，对普通用户不可见。
+- audio
+  跟picture和video两种标签一样，audio也可以使用source元素来指定源文件
+  ```html
+  <audio controls>
+  <source src="song.mp3" type="audio/mpeg">
+  <source src="song.ogg" type="audio/ogg">
+  <p>You browser does not support audio.</p>
+  </audio>
+  ```
+- iframe
+  这个标签能够嵌入一个完整的网页。暂不推荐使用。
+  ```html
+  <iframe sandbox srcdoc="<p>Yeah, you can see it <a href="/gallery?mode=cover&amp;amp;page=1">in my gallery</a>."></iframe>
+  ```
+  这个例子中使用srcdoc属性创建了一个新的文档，嵌入在iframe中展示，并且使用了sandbox来隔离。
+
+## html DTD
+- html语言与javascript语言的区别
+  javascript语言称为“编程语言”，其最大的特点是图灵完备的，我们可以理解为“包含了表达一切逻辑的能力”。像html这样的语言，我们称为“标记语言（markup language）”，它是纯文本的一种升级，“标记”一词的概念来自：编辑审稿时使用不同颜色笔所做的标记。
+- html与SGML的关系
+  html是基于SGML的子集，SGML是一种古老的标记语言，SGML十分复杂，严格来说html是SGML中规定的一种格式，但是实际的浏览器没有一个是通过SGML引擎来解析html的。
+- html基本语法
+  - 标签语法
+    html中用于描述一个元素的标签分为开始标签，结束标签和自闭合标签。开始标签和自闭合标签中又可以有属性。
+    带属性的开始标签： `<tagname attributename="attributevalue">`
+    结束标签：`</tagname>`
+    自闭合标签：`<tagname />`
+    这里需要重点讲一讲属性语法，属性可以使用单引号，双引号或者完全不用引号，这三种情况，需要转义的部分都不一样。
+    属性中可以使用文本实体来做转义，属性中，一定需要转义的有下面几种。
+    无引号属性：tab LF FF SPACE &五种字符
+    单引号属性：' &两种字符
+    双引号属性： " &两种字符
+  - 文本语法
+    html中规定了两种文本语法，一种是普通的文本节点，另一种是CDATA文本节点，文本节点看似是普通的文本，但是，其中有两种字符是必须做转义的：< 和 &。
+    CDATA也是一种文本，它存在的意义是语法上的意义：在CDATA节点内，不需要考虑多数的转义情况。
+    CDATA内，只有字符组合]]>需要处理，这里不能转义，只能拆成两个CDATA节点。
+  - 注释语法
+    html注释语法以`<!--开头，以-->结尾`注释的内容非常自由，除了-->都没有问题。
+  - DTD语法（文档类型定义）
+    SGML的DTD语法十分复杂，但是对HTML来说，其实DTD的选项是有限的，浏览器在解析DTD时，把它当做几种字符串之一。
+- DTD
+  DTD的全称是Document Type Defination,也就是文档类型定义。SGML用DTD来定义每一种文档类型，html属于SGML，在html5出现之前，html都是使用符合SGML规定的DTD。
+  html4.01有三种DTD。分别是严格模式，过渡模式和frameset模式
+    - 严格模式的DTD规定了html4.01中需要的标签
+      ```html
+      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
 
 
+      ```
+    - 过渡模式还包含了一些被贬斥的标签。
+      ```html
+      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+
+      ```
+    - frameset结构网页已经很少见，它使用frameset标签把几个网页组合到一起。
+      ```html
+      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+
+      ```
+  其实复杂的DTD写法并没有什么实际作用（浏览器根本不会用SGML引擎解析它们），因此到了html5，干脆放弃了SGML子集这项坚持，规定了一个简单的，大家都能记住的DTD
+  `<!DOCTYPE html>`
+## html ARIA
+ARIA全称为Accessible Rich Internet Applications,它表现为一组属性，是用于可访问性的一份标准。
+  - Widget 角色
+    ARIA role 允许许多继承，注意的是这些role可以出现在任何一个html元素之上，这些ARIA属性不会真实的改变任何一个元素的行为，我们需要用javascript编写相应的逻辑。这些widget同时还会带来对应的ARIA属性，比如我们的Checkbox角色，会带来两个属性：
+    aria-checked表示复选框是否已经被选中
+    aria-labelledby表示复选框对应的文字
+    而button会带来另外连个属性
+    aria-pressed 按钮是否已经被按下
+    aria-expanded 按钮控制的目标是否已经被展开
+    除了它们本身的属性之外，可交互组件还有继承来的属性，比如switch角色继承了checkbox，因此它也可以使用aria-checked属性。
+    除了简单的widget，还有一些比较复杂的角色，需要多个角色一起配合。Combobox是一个带选项的输入框，Grid是一个表格，它会分成行，列，行列又有行头和列表表示行，列的意义。Tablist是一个可切换的结构，一般被称为选项卡，它包含了tab头和tabpanel，在tab容器中可能包含各种组件。Listbox是一个可选中的列表，它内部具有角色为option的选项。Menu是指菜单。Radiogroup是一组互斥的单选框的容器，它的内部可以由若干个角色为radio的单选框。Tree是树形控件，它的内部含有Treeitem树形控件项，它还有一种升级形式是Treegrid.
+  - structure角色
+  结构角色其实跟还html5中不少新标签作用重合了，建议使用html5标签。这部分角色的作用类似于语义化标签，内容稍微有些不同。我们需要特别提出Landmark角色这个概念，Landmark角色直接翻译是地标，它是ARIA标准中总结的Web网页中最常见的8个结构，Landmark角色实际上是section的子类，这些角色在生成页面摘要时有很大可能需要被保留。它们是 Banner头图，Commplementarry补充内容，Contentinfo内容说明，Form表单，Main主体内容，Navigation导航，Region区域，Search搜索。
+- window角色
+在我们的网页中，有些元素表示“新窗口“，这时候会用到windows角色。
+window有三个角色
+window dialog alertdialog
+dialog可能会产生”焦点陷阱“，也就是说，当这样的角色被激活时，焦点无法离开这个区域。
 
 ## css语法
 ### css@规则说明（at规则）
@@ -336,3 +471,178 @@ css标准规定了如何排布每一个文字或者盒的算法，这个算法�
    2 绝对定位元素
    3 非块级但仍能包含块级元素的容器（inline-block.table-cells,table-capptions）
    4 块级的能包含块级元素的容器，且属性overflow不为visible。
+## css flex排版
+### flex的设计
+flex排版的核心是display:flex和flex属性，它们配合使用。具有display:flex的元素我们称为flex容器，它的子元素或者盒被称为flex项。
+flex项如果有flex属性，会根据flex方向代替宽/高属性，形成“填补剩余尺寸”的特性，这是一种典型的“根据外部容器决定内部尺寸”的思路，也是我们最常用的windows和apple窗口系统的设计思路。
+### flex的应用
+- 垂直居中
+  ```html
+  <div id="parent">
+  <div id="child">
+  </div>
+  </div>
+  #parent {
+  display:flex;
+  width:300px;
+  height:300px;
+  outline:solid 1px;
+  justify-content:center;
+  align-content:center;
+  align-items:center;
+  }
+  #child {
+  width:100px;
+  height:100px;
+  outline:solid 1px;
+  }
+
+  ```
+- 两列等高
+  ```html
+  <div class="parent">
+  <div class="child" style="height:300px;">
+  </div>
+  <div class="child">
+  </div>
+  </div>
+  <br/>
+  <div class="parent">
+  <div class="child" >
+  </div>
+  <div class="child" style="height:300px;">
+  </div>
+  </div>
+  .parent {
+  display:flex;
+  width:300px;
+  justify-content:center;
+  align-content:center;
+  align-items:stretch;
+  }
+  .child {
+  width:100px;
+  outline:solid 1px;
+  }
+
+
+  ```
+- 自适应宽
+  ```html
+  <div class="parent">
+  <div class="child1">
+  </div>
+  <div class="child2">
+  </div>
+  </div>
+  .parent {
+  display:flex;
+  width:300px;
+  height:200px;
+  background-color:pink;
+  }
+  .child1 {
+  width:100px;
+  background-color:lightblue;
+  }
+  .child2 {
+  width:100px;
+  flex:1;
+  outline:solid 1px;
+  }
+
+  ```
+## css动画与交互
+- animation属性和transition属性
+  ```css
+  @keyframes mykf
+  {
+  from {background: red;}
+  to {background: yellow;}
+  }
+
+  div
+  {
+    animation:mykf 5s infinite;
+  }
+  ```
+  - animation-name 动画的名称 这是一个keyframes类型的值
+  - animation-duration 动画的时长
+  - animation-timing-function 动画的时间曲线
+  - animation-delay 动画开始前的延迟
+  - animation-iteration-count 动画的播放次数
+  - animation-direction 动画的方向
+  - transition-property 要变换的属性
+  - transition-duration 变换的时长
+  - transition-timing-function 时间曲线
+  - transition-delay 延迟
+    实际上有时候我们会把transition和animation组合，抛弃animation的timing-function,以编排不同段用不同的曲线
+    ```css
+      @keyframes mykf {
+    from { top: 0; transition:top ease}
+    50% { top: 30px;transition:top ease-in }
+    75% { top: 10px;transition:top ease-out }
+    to { top: 0; transition:top linear}
+    }
+    ```
+
+## css渲染
+
+###颜色的原理
+
+- RGB颜色
+  最常见的颜色表示法，它符合光谱三原色理论：红，绿，蓝三种颜色的光可以构成所有的颜色。
+  现代计算机多用0-255的数字表示每一种颜色，这正好占据了一个字节，每一个颜色就占据三个字节。在RGB表示法中，三色数值最大表示白色，三色数值为0表示黑色。
+- CMYK颜色
+  品红，黄，青，它用一个四元组来表示颜色。
+- HSL颜色
+  它用一个值来表示人类认知中的颜色，我们用专业的术语叫做色相（H）。加上颜色的纯度（S）和明度（L），就构成了一种颜色的表示。它是一种语义化的颜色。
+- 渐变
+  在css中，background-image这样的属性，可以设为渐变。css中支持两种渐变，一种是线性渐变，一种是放射性渐变。
+    - 线性渐变
+      `linear-gradient(direction, color-stop1, color-stop2, ...);`
+      direction可以是方向，也可以是具体的角度。例如to bottom,to top,to top left,120deg,3.14rad。
+      color-stop是一个颜色和一个区段，例如 rgba(255,0,0,0),orange,yellow 10%,lime 28px
+      例子
+      ```html
+      <style>
+      #grad1 {
+        height: 200px;
+        background: linear-gradient(45deg, gold 10%, yellow 50%, gold 90%); }
+        </style>
+        <div id="grad1"></div>
+      ```
+    - 放射性渐变
+      需要一个中心点和若干个颜色
+      ```css
+      radial-gradient(shape size at position, start-color, ..., last-color);
+
+      ```
+      ```html
+      <style>
+      .button {
+      display: inline-block;
+      outline: none;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      font: 14px/100% Arial, Helvetica,         sans-serif;
+      padding: .5em 2em .55em;
+      text-shadow: 0 1px 1px rgba(0,0,0,.3);
+      border-radius: .5em;
+      box-shadow: 0 1px 2px rgba(0,0,0,.2);
+      color: white;
+      border: solid 1px ;
+      }
+      </style>
+      <div class="button orange">123</div>
+      var btn = document.querySelector(".button");
+        var h = 25;
+        setInterval(function(){
+          h ++;
+          h = h % 360;
+          btn.style.borderColor=`hsl(${h}, 95%, 45%)`
+          btn.style.background=`linear-gradient(to bottom,  hsl(${h},95%,54.1%),  hsl(${h},95%,84.1%))`
+      },100);
+
+      ```
