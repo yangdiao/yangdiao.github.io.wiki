@@ -354,3 +354,77 @@ const data = {
    - display: table 此元素会作为块级表格来显示，表格前后带有换行符
    - display: inline-table 作为内联表格来显示，表格前后没有换行符
    - display: inherit 规定应该从父元素继承display属性的值。
+
+# 关于BFC的一些总结
+
+- BFC的定义
+  BFC全称为块级格式化上下文，是W3C css2.1规范中的一个概念，决定了元素如何对其内容进行定位，以及与其他元素的关系和相互作用。具有BFC特性的元素可以看做是隔离了的独立容器，容器里面的元素不会在布局上影响到外面的元素，并且BFC具有普通容器所没有的一些特性。通俗一点来讲，可以把BFC理解为一个封闭的大箱子，箱子内部的元素无论如何翻江倒海，都不会影响到外部。
+- 触发BFC的条件
+  - body根元素
+  - 浮动元素，float除none以外的值
+  - 绝对定位元素：position(absolute,fixed)
+  - display为inline-block,table-cells,flex,table-caption,flow-root
+  - overflow除了visible以外的值（hidden,auto,scroll）
+- BFC的特性以及作用
+  - 阻止外边距折叠
+    问题案例：margin塌陷问题：在标准文档流中，块级标签之间竖直方向的margin会以大的为准，这就是margin的塌陷现象。可以用overflow：hidden产生bfc来解决。
+    ```html
+      <head>
+      div{
+        width: 100px;
+        height: 100px;
+        background: lightblue;
+        margin: 100px;
+        }
+      </head>
+      <body>
+          <div></div>
+          <div></div>
+      </body>
+    ```
+    [margin塌陷效果地址](https://upload-images.jianshu.io/upload_images/18804385-94e5e9c50a9ad204.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240)
+    从效果上看，因为两个div元素都处于同一个BFC容器下（这里指body元素），所以第一个div的下边距和第二个div的上边距发生了重叠，所以两个盒子之间距离只有100px，而不是200px。首先这不是 CSS 的 bug，我们可以理解为一种规范，如果想要避免外边距的重叠，可以将其放在不同的 BFC 容器中。
+    ```html
+        <div class="container">
+        <p></p>
+        </div>
+      <div class="container">
+          <p></>
+      </div>
+      .container {
+          overflow: hidden;
+          }
+        p {
+          width: 100px;
+          height: 100px;
+          background: lightblue;
+          margin: 100px;
+        }
+    ```
+  - 包含浮动元素
+    问题案列：高度塌陷问题，在通常情况下父元素的高度会被子元素撑开，而在这里因为其子元素为浮动元素所以父元素发生了高度坍塌，上下边界重合，这时就可以用BFC来清除浮动了。
+    ```html
+    <div style="border: 1px solid #000;">
+    <div style="width: 100px;height: 100px;background: grey;float: left;"></div>
+    </div>
+    ```
+    由于容器内元素浮动，脱离了文档流，所以容器只剩下2px的边距高度。如果触发容器的BFC，那么容器将会包裹浮动元素。
+    ```html
+    <div style="border: 1px solid #000;overflow: hidden">
+    <div style="width: 100px;height: 100px;background: grey;float: left;"></div>
+    </div>
+    ```
+  - 阻止元素被浮动元素覆盖
+    问题案例：div浮动兄弟这该问题：由于左侧块级元素发生了浮动，所以和右侧未发生浮动的块级元素不在同一层内，所以会发生div遮挡问题。可以给右侧元素添加 overflow: hidden，触发BFC来解决遮挡问题。
+    ```html
+      <div style="height: 100px;width: 100px;float: left;background: lightblue">我是一个左浮动的元素</div>
+      <div style="width: 200px; height: 200px;background: grey">我是一个没有设置浮动, 
+      也没有触发 BFC 元素, width: 200px; height:200px; background: grey;</div>
+    ```
+    这时候其实第二个元素有部分被浮动元素所覆盖，但是文本信息不会被浮动元素所覆盖，如果想避免元素被覆盖，可触发第二个元素的BFC特性，在第二个元素中加入overflow：hidden，就会变成：
+    ```html
+    <div style="height: 100px;width: 100px;float: left;background: lightblue">我是一个左浮动的元素</div>
+      <div style="width: 200px; height: 200px;background: grey;overflow:hidden">我是一个没有设置浮动, 
+      也没有触发 BFC 元素, width: 200px; height:200px; background: grey;</div>
+    ```
+    这个方法可以用来实现两列自适应布局，效果不错，这时候左边的宽度固定，右边的内容自适应宽度。
