@@ -3,3 +3,6 @@
 [关于js数据类型的理解](https://github.com/yangdiao/yangdiao.github.io/wiki/%E5%85%B3%E4%BA%8Ejs%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B%E7%9A%84%E7%90%86%E8%A7%A3)
 [关于js对象的理解](https://github.com/yangdiao/yangdiao.github.io/wiki/js%E5%AF%B9%E8%B1%A1)
 [关于js闭包，作用域链，执行上下文的理解](https://github.com/yangdiao/yangdiao.github.io/wiki/js闭包，作用域链，执行上下文)
+[promise理解](https://github.com/yangdiao/yangdiao.github.io/wiki/promise理解)
+[async函数](https://github.com/yangdiao/yangdiao.github.io/wiki/async函数)
+[vue生命周期详解](https://github.com/yangdiao/yangdiao.github.io/wiki/vue生命周期详解)
